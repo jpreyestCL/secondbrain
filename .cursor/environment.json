@@ -1,0 +1,4 @@
+{
+  "name": "secondbrain",
+  "install": "bash .cursor/install.sh"
+}
