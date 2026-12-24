@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.0",
-    "better-auth": "1.6.26",
+    "better-auth": "1.6.35",
     "better-sqlite3": "12.11.1",
     "dotenv": "17.4.2",
     "hono": "4.13.1"
