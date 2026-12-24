@@ -81,6 +81,22 @@ async function callMcp(token: string) {
 }
 
 describe("multi-tenant routing", () => {
+  it("revokes a live session when its mapping disappears", async () => {
+    const token = await obtainAccessToken(baseUrl, "alice@test.dev", PASSWORD);
+    expect((await callMcp(token)).status).toBe(200);
+    const original = fs.readFileSync(tenantsFile, "utf8");
+    try {
+      const mappings = JSON.parse(original);
+      delete mappings["alice@test.dev"];
+      fs.writeFileSync(tenantsFile, JSON.stringify(mappings));
+      const updated = new Date(Date.now() + 2000);
+      fs.utimesSync(tenantsFile, updated, updated);
+      expect((await callMcp(token)).status).toBe(403);
+    } finally {
+      fs.writeFileSync(tenantsFile, original);
+    }
+  });
+
   it("routes each user to their own upstream, forwarding session headers", async () => {
     const tokenA = await obtainAccessToken(baseUrl, "alice@test.dev", PASSWORD);
     const tokenB = await obtainAccessToken(baseUrl, "bob@test.dev", PASSWORD);
